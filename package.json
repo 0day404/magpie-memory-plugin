@@ -19,6 +19,7 @@
       "autoRecall": true,
       "autoCapture": true,
       "captureWithoutSession": false,
+      "captureGatewayKeys": true,
       "mcpEnabled": true,
       "recallContextTimeoutMs": 2000,
       "gatewayTimeoutMs": 3000,
