@@ -139,6 +139,10 @@ export const KNOBS = [
   },
   // Magpie uses these for capture when its gateway has no session or yields to a native plugin.
   { name: "captureWithoutSession", type: "bool", default: false, capability: "capture" },
+  // Opt-out: gateway-key origins (named gateway keys, including keys issued to
+  // the owner's own agents) are admitted for recall/capture by default; set
+  // false to keep only local and magpie-key.
+  { name: "captureGatewayKeys", type: "bool", default: true, capability: "capture" },
   { name: "nativeAgents", type: "list", default: [], capability: "capture" },
   { name: "captureMode", type: "enum", values: ["semantic", "keyword"], default: "semantic", env: "OPENVIKING_CAPTURE_MODE", capability: "capture" },
   { name: "captureMaxLength", type: "int", default: 24000, min: 200, max: 100000, env: "OPENVIKING_CAPTURE_MAX_LENGTH", capability: "capture" },

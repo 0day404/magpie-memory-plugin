@@ -77,10 +77,10 @@ Options 可覆盖 `autoRecall`、`autoCapture`、`mcpEnabled`、
 
 ## 召回与位置重放
 
-只有 Magpie 分类为 `local` 或 `magpie-key` 的请求使用文件身份。共享/远程来源、
-未知来源、标题/压缩辅助请求、显式子 agent 请求和旁路会话跳过钩子。
-设置 `OPENVIKING_CAPTURE_GATEWAY_KEYS=1` 可同时放行 `gateway-key` 来源（例如持网关
-key 远程调用网关的 agent）；不设置则维持原白名单。
+只有 Magpie 分类为 `local`、`magpie-key` 或 `gateway-key` 的请求使用文件身份
+（`gateway-key` 指命名网关 key，包括给自己 agent 签发的 key）。在插件 Options
+（或 `plugin.magpie`）里设 `captureGatewayKeys: false` 可恢复为只认 `local` 和
+`magpie-key`。远程/未知来源、标题/压缩辅助请求、显式子 agent 请求和旁路会话跳过钩子。
 `bypassSession`、`bypassSessionPatterns` 可以按会话 ID 或 cwd 旁路。
 
 每个新用户轮次由共享 flow 并发获取 profile 和相关上下文，追加到当前用户消息的

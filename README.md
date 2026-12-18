@@ -89,12 +89,12 @@ remain disabled when upgrading. Tools and capture now default to enabled.
 
 ## Recall and positional replay
 
-Only requests classified by Magpie as `local` or `magpie-key` use this file's
-identity. Shared/remote and unknown origins, title/compaction utilities,
-explicit auxiliary/subagent requests and bypassed sessions skip the hooks.
-Set `OPENVIKING_CAPTURE_GATEWAY_KEYS=1` to also admit `gateway-key` origins
-(e.g. remote agents calling the gateway with a gateway key they were issued);
-unset keeps the original whitelist.
+Only requests classified by Magpie as `local`, `magpie-key` or `gateway-key`
+use this file's identity (`gateway-key` covers named gateway keys, including
+keys issued to the owner's own agents). Set `captureGatewayKeys: false` in
+plugin Options (or `plugin.magpie`) to keep only `local` and `magpie-key`.
+Remote and unknown origins, title/compaction utilities, explicit
+auxiliary/subagent requests and bypassed sessions skip the hooks.
 Set `bypassSession` or `bypassSessionPatterns` to bypass a session ID or cwd.
 
 On a new user turn the shared flow reads profile and relevant context in

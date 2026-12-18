@@ -71,24 +71,24 @@ async function recall(body, ctx, cfg, payload, conversation, startedAt) {
   return output.body;
 }
 
-// Owner-issued gateway keys arrive as `gateway-key` origins, which are skipped
-// by default together with shared keys and forwarded traffic. Setting
-// OPENVIKING_CAPTURE_GATEWAY_KEYS=1 opts this deployment into recalling and
-// capturing those requests too (e.g. a remote agent calling the gateway with a
-// gateway key it was issued). Unset or 0/false/off/no keeps the original list.
-export function memoryOrigins(env = process.env) {
-  const optIn = (env.OPENVIKING_CAPTURE_GATEWAY_KEYS || "").trim().toLowerCase();
-  return optIn && !["0", "false", "off", "no"].includes(optIn)
-    ? ["local", "magpie-key", "gateway-key"]
-    : ["local", "magpie-key"];
+// Named gateway keys (including keys the owner issued to their own agents)
+// arrive as `gateway-key` origins. They are admitted for recall and capture
+// by default; set `captureGatewayKeys: false` (plugin Options or
+// plugin.magpie) to keep only local and magpie-key. Remote and unknown
+// origins are always skipped.
+export function memoryOrigins(cfg) {
+  return cfg?.captureGatewayKeys === false
+    ? ["local", "magpie-key"]
+    : ["local", "magpie-key", "gateway-key"];
 }
 
 export async function recallRequest(body, original, env = process.env, resolvedConfig, startedAt = performance.now()) {
-  if (!memoryOrigins(env).includes(original.origin)) { original.report?.("unbound", 0); return; }
+  if (!["local", "magpie-key", "gateway-key"].includes(original.origin)) { original.report?.("unbound", 0); return; }
   if (isAuxiliaryRequest(body, original)) { original.report?.("skipped", 0); return; }
   try {
     const cfg = resolvedConfig || await loadConfig(env, original.options || {});
     if (!cfg.enabled || bypassedSession(cfg, original)) { original.report?.("skipped", 0); return; }
+    if (!memoryOrigins(cfg).includes(original.origin)) { original.report?.("unbound", 0); return; }
     const { ctx, conversation, first } = captureContext(body, original, cfg);
     if (!conversation || bypassedSession(cfg, ctx)) { original.report?.("skipped", 0); return; }
     const payload = flowPayload(body, ctx, cfg, conversation), scoped = flowConfig(cfg, payload.scope);

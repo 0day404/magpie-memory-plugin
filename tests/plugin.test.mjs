@@ -239,31 +239,35 @@ test("recall calls the context API with one consistent identity and leaves input
   assert.equal(ctx.reports[0][0], "ready");
 });
 
-test("shared, forwarded and unknown callers cannot receive owner memories", async (t) => {
+test("remote and unknown callers cannot receive owner memories", async (t) => {
   const f = await fixture(t);
-  for (const origin of ["gateway-key", "remote", "", undefined]) {
+  for (const origin of ["remote", "", undefined]) {
     const ctx = context({ origin });
     assert.equal(await recallRequest(body(), ctx, f.env), undefined);
     assert.deepEqual(ctx.reports, [["unbound", 0]]);
   }
   assert.equal(f.calls.length, 0);
   assert.ok(await recallRequest(body(), context({ origin: "magpie-key" }), f.env));
+  assert.ok(await recallRequest(body(), context({ origin: "gateway-key" }), f.env));
 });
 
-test("OPENVIKING_CAPTURE_GATEWAY_KEYS opts gateway-key origins in without admitting others", async (t) => {
+test("captureGatewayKeys admits gateway-key origins by default and turns them off as a plugin option", async (t) => {
   const f = await fixture(t);
-  const opted = { ...f.env, OPENVIKING_CAPTURE_GATEWAY_KEYS: "1" };
-  assert.ok(await recallRequest(body(), context({ origin: "gateway-key" }), opted));
+  // Plugin option off: gateway-key origins are skipped again.
+  const off = context({ origin: "gateway-key", options: { captureGatewayKeys: false } });
+  assert.equal(await recallRequest(body(), off, f.env), undefined);
+  assert.deepEqual(off.reports, [["unbound", 0]]);
+  // Remote/unknown origins are refused even while gateway keys are admitted.
   for (const origin of ["remote", "", undefined]) {
     const ctx = context({ origin });
-    assert.equal(await recallRequest(body(), ctx, opted), undefined);
+    assert.equal(await recallRequest(body(), ctx, f.env), undefined);
     assert.deepEqual(ctx.reports, [["unbound", 0]]);
   }
-  for (const off of ["", "0", "false", "off", "no"]) {
-    const ctx = context({ origin: "gateway-key" });
-    assert.equal(await recallRequest(body(), ctx, { ...f.env, OPENVIKING_CAPTURE_GATEWAY_KEYS: off }), undefined);
-    assert.deepEqual(ctx.reports, [["unbound", 0]]);
-  }
+  // File-level plugin.magpie.captureGatewayKeys: false works the same way.
+  await f.save({ plugin: { magpie: { captureGatewayKeys: false } } });
+  const fileOff = context({ origin: "gateway-key" });
+  assert.equal(await recallRequest(body(), fileOff, f.env), undefined);
+  assert.deepEqual(fileOff.reports, [["unbound", 0]]);
 });
 
 for (const protocol of ["chat", "responses", "anthropic", "gemini"]) {
