@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { settings } from "../lib/config.mjs";
 test("unified plugin declares memory hooks and the Agent, with automatic activation on", async () => {
   const manifest = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));
-  assert.equal(manifest.name, "@openviking/magpie-plugin");
+  assert.equal(manifest.name, "@0day404/openviking-magpie-plugin");
   assert.equal(manifest.magpie.hooks, "./hooks.mjs");
   assert.equal(manifest.magpie.page, undefined);
   assert.equal(manifest.magpie.panels, undefined);

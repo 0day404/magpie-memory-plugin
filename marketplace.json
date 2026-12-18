@@ -2,13 +2,13 @@
   "version": 1,
   "plugins": [
     {
-      "package": "@openviking/magpie-plugin",
-      "name": "OpenViking",
+      "package": "@0day404/openviking-magpie-plugin",
+      "name": "OpenViking 0.5.9 (0day404)",
       "kind": "middleware",
       "icon": "https://raw.githubusercontent.com/volcengine/OpenViking/main/docs/images/ov-logo-icon.png",
       "summary": {
-        "zh": "为 Agent 召回和采集 OpenViking 上下文，提供服务端 MCP 工具；支持 OV/VikingBot 模型切换和自动重启。",
-        "en": "OpenViking context recall, capture and server MCP tools, with OV/VikingBot model switching and automatic restart."
+        "zh": "基于 OpenViking 0.5.9 的 Magpie 记忆插件（0day404 版，含 captureGatewayKeys 选项）：召回、采集上下文并提供服务端 MCP 工具",
+        "en": "OpenViking 0.5.9-based Magpie memory plugin (0day404 build, adds captureGatewayKeys): recall, capture and server MCP tools"
       }
     }
   ]

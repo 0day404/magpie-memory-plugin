@@ -1,6 +1,6 @@
 # Magpie 的 OpenViking 插件
 
-`@openviking/magpie-plugin` 在模型请求前召回上下文，采集完整对话轮次，并桥接
+`@0day404/openviking-magpie-plugin` 在模型请求前召回上下文，采集完整对话轮次，并桥接
 OpenViking 服务端的 MCP 工具。插件同时在 **Agents → OpenViking** 提供独立开关
 控制的 OV/VikingBot 模型管理。
 
@@ -12,14 +12,14 @@ OpenViking 服务端的 MCP 工具。插件同时在 **Agents → OpenViking** �
 v0.1.2208 或更新版本。插件运行在 Magpie 的 Bun 宿主中，旧宿主的未知来源会跳过。
 
 ```sh
-magpie plugin add @openviking/magpie-plugin
+magpie plugin add github:0day404/magpie-memory-plugin
 ```
 
 更新或移除：
 
 ```sh
 magpie plugin update
-magpie plugin rm @openviking/magpie-plugin
+magpie plugin rm @0day404/openviking-magpie-plugin
 ```
 
 `magpie plugin update` 会更新所有通过 npm 安装的插件，从本地路径添加的插件会跳过。

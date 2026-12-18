@@ -4,7 +4,7 @@
 
 在 Magpie 的 **Agents → OpenViking** 中选择模型，让 OpenViking 与 VikingBot 使用 Magpie 的供应商、账号和路由。供应商密钥留在 Magpie，OV 保存网关地址、网关 Key 和完整模型 ID。
 
-这是统一插件 `@openviking/magpie-plugin` 的模型管理模块，不再作为独立插件安装。安装和迁移见 [统一插件说明](../README_CN.md)。本文的 `node cli.mjs ...` 在 `models/` 目录执行。已用官方 Linux Magpie 0.1.3528 完成隔离模型切换、自动重启和恢复验证，Windows 尚未验证。
+这是统一插件 `@0day404/openviking-magpie-plugin` 的模型管理模块，不再作为独立插件安装。安装和迁移见 [统一插件说明](../README_CN.md)。本文的 `node cli.mjs ...` 在 `models/` 目录执行。已用官方 Linux Magpie 0.1.3528 完成隔离模型切换、自动重启和恢复验证，Windows 尚未验证。
 
 ## 连接和管理范围
 

@@ -1,6 +1,6 @@
 # OpenViking for Magpie
 
-The `@openviking/magpie-plugin` package recalls context before model requests,
+The `@0day404/openviking-magpie-plugin` package recalls context before model requests,
 captures completed conversation exchanges, and bridges the OpenViking server's
 MCP tools. It also provides independently controlled OV/VikingBot model
 management in **Agents → OpenViking**.
@@ -14,14 +14,14 @@ Recognition of `magpie-key` origins requires Magpie v0.1.2208 or later. Plugins
 run in Magpie's Bun host. Unknown origins on older hosts are skipped.
 
 ```sh
-magpie plugin add @openviking/magpie-plugin
+magpie plugin add github:0day404/magpie-memory-plugin
 ```
 
 To update or remove it:
 
 ```sh
 magpie plugin update
-magpie plugin rm @openviking/magpie-plugin
+magpie plugin rm @0day404/openviking-magpie-plugin
 ```
 
 `magpie plugin update` updates every npm-installed plugin; plugins added from a

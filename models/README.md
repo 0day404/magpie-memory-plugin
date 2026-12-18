@@ -4,7 +4,7 @@ Manage the models **OpenViking and VikingBot themselves use** from Magpie's **Ag
 
 [中文说明](README_CN.md)
 
-This is the model-management module inside `@openviking/magpie-plugin`, not a separate installation. See [the unified README](../README.md) for installation and migration. Run `node cli.mjs ...` below from `models/`. Isolated model switching, automatic restart and restoration were verified with official Linux Magpie 0.1.3528; Windows is unverified.
+This is the model-management module inside `@0day404/openviking-magpie-plugin`, not a separate installation. See [the unified README](../README.md) for installation and migration. Run `node cli.mjs ...` below from `models/`. Isolated model switching, automatic restart and restoration were verified with official Linux Magpie 0.1.3528; Windows is unverified.
 
 ## Connection
 

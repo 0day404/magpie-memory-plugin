@@ -1,13 +1,13 @@
 {
-  "name": "@openviking/magpie-plugin",
-  "version": "0.3.0",
+  "name": "@0day404/openviking-magpie-plugin",
+  "version": "0.3.0+ov.0.5.9",
   "description": "OpenViking context recall, capture and server MCP tools for Magpie, with model management.",
   "author": "OpenViking",
-  "homepage": "https://github.com/volcengine/OpenViking/tree/main/examples/magpie-memory-plugin",
+  "homepage": "https://github.com/0day404/magpie-memory-plugin",
   "type": "module",
   "main": "index.mjs",
   "magpie": {
-    "name": "OpenViking",
+    "name": "OpenViking 0.5.9 (0day404)",
     "hooks": "./hooks.mjs",
     "icon": "https://raw.githubusercontent.com/volcengine/OpenViking/main/docs/images/ov-logo-icon.png",
     "options": {
@@ -70,8 +70,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/volcengine/OpenViking.git",
-    "directory": "examples/magpie-memory-plugin"
+    "url": "git+https://github.com/0day404/magpie-memory-plugin.git"
   },
   "license": "Apache-2.0",
   "publishConfig": {
